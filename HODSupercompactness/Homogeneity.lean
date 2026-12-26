@@ -74,6 +74,41 @@ theorem IsPoset.subset (hP : IsPoset P R) (hD : ∀ d, d ∈ D → d ∈ P) (hne
   ⟨hne, fun p hp => ⟨hp, hp, (hP.refl (hD p hp)).2.2⟩, fun _ _ _ hpq hqr =>
     ⟨hpq.1, hqr.2.1, (hP.trans (hpq.of_subset hD) (hqr.of_subset hD)).2.2⟩⟩
 
+/-- The preimage of a generic filter under a dense embedding is a generic filter. -/
+theorem IsDenseEmb.isGen {Q S : V} (hP : IsPoset P R) (hQ : IsPoset Q S)
+    (h : IsDenseEmb P R Q S Γ) (hG : IsGen Q S G) : IsGen P R {p | p ∈ P ∧ app Γ p ∈ G} := by
+  have hmeets : ∀ E : V, (∀ p, p ∈ P → ∃ d, d ∈ E ∧ Le P R d p) →
+      ∃ d, d ∈ E ∧ d ∈ P ∧ app Γ d ∈ G := fun E hE => by
+    obtain ⟨e, he, heG⟩ := hG.meets
+        (sep Q fun q => ∃ d, d ∈ E ∧ d ∈ P ∧ Le Q S q (app Γ d)) fun q hq => by
+      obtain ⟨p, hp, hpq⟩ := h.dense q hq
+      obtain ⟨d, hd, hdp⟩ := hE p hp
+      have h1 := h.func.app_mem hdp.1
+      exact ⟨app Γ d, (mem_sep (by prove_def)).2 ⟨h1, d, hd, hdp.1, hQ.refl h1⟩,
+        hQ.trans (h.mono _ _ hdp) hpq⟩
+    obtain ⟨-, d, hd, hdP, hed⟩ := (mem_sep (by prove_def)).1 he
+    exact ⟨d, hd, hdP, hG.up _ _ heG hed⟩
+  refine ⟨fun p hp => hp.1, fun p q hp hpq => ⟨hpq.2.1, hG.up _ _ hp.2 (h.mono _ _ hpq)⟩,
+    fun p q hp hq => ?_, hmeets⟩
+  obtain ⟨r, hr, hrP, hrG⟩ := hmeets
+      (sep P fun r => (Le P R r p ∧ Le P R r q) ∨ ¬ Compat P R r p ∨ ¬ Compat P R r q)
+      fun a ha => by
+    by_cases h1 : Compat P R a p
+    · obtain ⟨b, hb1, hb2⟩ := h1
+      by_cases h2 : Compat P R b q
+      · obtain ⟨c, hc1, hc2⟩ := h2
+        exact ⟨c, (mem_sep (by unfold Compat; prove_def)).2
+          ⟨hc1.1, .inl ⟨hP.trans hc1 hb2, hc2⟩⟩, hP.trans hc1 hb1⟩
+      · exact ⟨b, (mem_sep (by unfold Compat; prove_def)).2 ⟨hb1.1, .inr (.inr h2)⟩, hb1⟩
+    · exact ⟨a, (mem_sep (by unfold Compat; prove_def)).2 ⟨ha, .inr (.inl h1)⟩, hP.refl ha⟩
+  have hc : ∀ {a}, a ∈ P → app Γ a ∈ G → Compat P R r a := fun {a} ha haG =>
+    let ⟨u, _, h1, h2⟩ := hG.dir _ _ hrG haG
+    h.compat r a hrP ha ⟨u, h1, h2⟩
+  obtain ⟨-, h1 | h1 | h1⟩ := (mem_sep (by unfold Compat; prove_def)).1 hr
+  · exact ⟨r, ⟨hrP, hrG⟩, h1⟩
+  · exact (h1 (hc hp.1 hp.2)).elim
+  · exact (h1 (hc hq.1 hq.2)).elim
+
 /-- **Lemma** (`Lemma: Self-Inverse Auto mod Equiv is DEmb`). A self-inverse automorphism modulo
 equivalence is a dense embedding. -/
 theorem IsSelfInv.isDenseEmb (hD : IsPoset D R) (h : IsSelfInv D R Γ) :
@@ -98,22 +133,8 @@ theorem IsSelfInv.preimage_eq (hD : IsPoset D R) (h : IsSelfInv D R Γ) (hG : Is
 /-- **Lemma** (`Lemma: Self-Inverse Auto mod Equiv gives Generic`), second part: the preimage of a
 generic filter is a generic filter. -/
 theorem IsSelfInv.isGen (hD : IsPoset D R) (h : IsSelfInv D R Γ) (hG : IsGen D R G) :
-    IsGen D R {q | q ∈ D ∧ app Γ q ∈ G} where
-  subset q hq := hq.1
-  up p q hp hpq := ⟨hpq.2.1, hG.up _ _ hp.2 (h.mono _ _ hpq)⟩
-  dir p q hp hq := by
-    obtain ⟨r, hr, h1, h2⟩ := hG.dir _ _ hp.2 hq.2
-    exact ⟨app Γ r, ⟨h.func.app_mem h1.1, hG.up _ _ hr (h.le_inv r h1.1)⟩,
-      hD.trans (h.mono _ _ h1) (h.inv_le p hp.1), hD.trans (h.mono _ _ h2) (h.inv_le q hq.1)⟩
-  meets E hE := by
-    obtain ⟨e, he, heG⟩ := hG.meets
-        (sep D fun q => ∃ d, d ∈ E ∧ d ∈ D ∧ Le D R q (app Γ d)) fun q hq => by
-      obtain ⟨d, hd, hdq⟩ := hE (app Γ q) (h.func.app_mem hq)
-      have h1 := h.func.app_mem hdq.1
-      exact ⟨app Γ d, (mem_sep (by prove_def)).2 ⟨h1, d, hd, hdq.1, hD.refl h1⟩,
-        hD.trans (h.mono _ _ hdq) (h.inv_le q hq)⟩
-    obtain ⟨-, d, hd, hdD, hed⟩ := (mem_sep (by prove_def)).1 he
-    exact ⟨d, hd, hdD, hG.up _ _ heG hed⟩
+    IsGen D R {q | q ∈ D ∧ app Γ q ∈ G} :=
+  (h.isDenseEmb hD).isGen hD hD hG
 
 /-! ### Dense sets -/
 
@@ -249,7 +270,7 @@ theorem IsHomog.forces_iff_countable [Countable V] {P R : V} (hP : IsPoset P R) 
   -- a filter `H` with `Γ(p')` and `q`, its trace `K` on `D`, and the preimage `K'` of `K`
   obtain ⟨H, hH⟩ := exists_generic ℙ hr1.1
   have hK := H.isGen.inter_dense hP hD
-  have hK' := hΓ.isGen hDP hK
+  have hK' := (hΓ.isDenseEmb hDP).isGen hDP hDP hK
   let G : Generic ℙ := (hK'.of_dense hP hD : IsGen ℙ.P ℙ.R _).generic
   have hG : ∀ a, a ∈ G ↔ ∃ d, (d ∈ D ∧ app Γ d ∈ D ∧ app Γ d ∈ H) ∧ Le P R d a := fun a => Iff.rfl
   have hpG : p ∈ G := (hG p).2 ⟨p', ⟨hp', hΓ.func.app_mem hp', H.up hH hr1⟩, hpp⟩
