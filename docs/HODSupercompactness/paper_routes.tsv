@@ -1,0 +1,42 @@
+# The results of arXiv 2611.37205 and the results that their proofs cite.
+# Labels are the labels of the TeX source; labels that begin with u: name statements without a label:
+#   u:preserves-cardinals, the first lemma of Section 5; u:successor, the theorem of Section 6;
+#   u:main, the Main Theorem of the introduction.
+# label	environment	proved	cited statements
+fact:BrookeTaylor	fact	0	
+thm:HODsupercompactWoodin	theorem	0	
+Lemma: Self-Inverse Auto mod Equiv is DEmb	lemma	1	
+Lemma: Self-Inverse Auto mod Equiv gives Generic	lemma	1	
+Lemma: Almost Homogeneity	lemma	1	Lemma: Self-Inverse Auto mod Equiv is DEmb
+lemma:HODincluded	lemma	0	
+Fact: Abraham-Shelah	fact	0	
+lemma: prikry lemma	lemma	0	
+lemma: fusion lemma	lemma	0	
+Lem: EvaluatingNamesOfOrdinals	lemma	0	
+lemma: preserving stationaries	lemma	1	Lem: EvaluatingNamesOfOrdinals,lemma: fusion lemma
+Lemma: Nonstatiterationspreservecardinals	lemma	0	
+Lemma: Construction of the coherent sequence	lemma	1	
+Lemma: Filter Properties	lemma	1	
+lemma: minimal	lemma	1	
+lemma: basic properties of Gitik's	lemma	1	
+lemma: SPP	lemma	1	
+thm: regularity	theorem	1	lemma: SPP
+Lemma: Abraham-Shelah New	lemma	1	Fact: Abraham-Shelah
+lemma: Some properties	lemma	1	thm: regularity,prop: distributivity
+Lemma: Easier description of Projection	lemma	1	
+Lemma: Prikry Property for R	lemma	1	
+lemma: forcing equivalent	lemma	1	Lemma: Abraham-Shelah New,Lemma: Prikry Property for R,lemma: Some properties,lemma: preserving stationaries
+lemma: GammaandD	lemma	1	
+Lemma: C-Sequence for NWS	lemma	1	
+Lemma: Representing small sets	lemma	1	
+Lemma: Universal Representations	lemma	1	Lemma: C-Sequence for NWS,Lemma: Representing small sets
+Theorem: Iteration is Homogeneous	theorem	1	Lemma: Easier description of Projection,Lemma: Filter Properties,Lemma: Universal Representations,lemma: GammaandD,lemma: basic properties of Gitik's,corollary: cover property,Corollary: Automorphism Sequence gives Generic
+Thm: HOD supercompactness	theorem	1	Theorem: Iteration is Homogeneous,lemma: Some properties,lemma:HODincluded,corollary: cover property
+thm:finally	theorem	1	Lemma: Construction of the coherent sequence,Theorem: Iteration is Homogeneous,fact:BrookeTaylor,Thm: HOD supercompactness,lemma:HODincluded,u:preserves-cardinals
+prop:extendible-weak-covering	proposition	1	
+corollary: cover property	corollary	1	Lem: EvaluatingNamesOfOrdinals,lemma: fusion lemma
+prop: distributivity	proposition	1	
+Corollary: Automorphism Sequence gives Generic	corollary	1	Lemma: Self-Inverse Auto mod Equiv gives Generic,lemma: GammaandD
+u:preserves-cardinals	lemma	1	Lemma: Nonstatiterationspreservecardinals,lemma: forcing equivalent
+u:successor	theorem	1	lemma:HODincluded
+u:main	theorem	1	thm:finally
