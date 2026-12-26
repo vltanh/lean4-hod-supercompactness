@@ -99,6 +99,22 @@ theorem InGHOD.hd {x : V} (h : InGHOD x) {ℙ : ForcingNotion V} (G : Generic �
   funext i
   fin_cases i; rfl
 
+/-- Over a countable model, a set is in the generic HOD if and only if it is in the HOD of every
+generic extension. -/
+theorem inGHOD_iff [Countable V] {x : V} :
+    InGHOD x ↔ ∀ (ℙ : ForcingNotion V) (G : Generic ℙ), HD ∅ (G.chkEmb x) := by
+  refine ⟨fun h ℙ G => h.hd G, fun h P R hP p hp => .of_dense hP hp fun r hr => ?_⟩
+  let ℙ : ForcingNotion V := ⟨P, R, hP⟩
+  obtain ⟨G, hG⟩ := exists_generic ℙ hr.1
+  have h1 : hodF.{u}.Realize Empty.elim fun _ : Fin 1 => G.val (chk x) := by
+    have h2 := realize_hodF.2 (h ℙ G)
+    convert h2 using 1
+    funext i
+    fin_cases i; rfl
+  obtain ⟨q, hq, hqF⟩ := (G.realize_iff hodF.{u} fun _ => chk x).1 h1
+  obtain ⟨s, -, hsq, hsr⟩ := G.dir hq hG
+  exact ⟨s, hsr, hqF.mono hP hsq⟩
+
 /-- HOD is a weak extender model for the supercompactness of `κ`. -/
 def IsWEM (κ : V) : Prop :=
   IsOrd κ ∧ omega ∈ κ ∧ ∀ X, HD ∅ X → ∃ U, IsNormalMeasure U κ X ∧
