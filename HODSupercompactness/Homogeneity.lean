@@ -348,7 +348,11 @@ theorem exists_countable_elem {k : ℕ} (a : Fin k → V) : ∃ (S : Type u) (_ 
   exact ⟨S, inferInstance, hZ, hc, S.subtype, fun i => ⟨a i, hS ⟨i, rfl⟩⟩, fun i => rfl⟩
 
 /-- **Lemma** (`Lemma: Almost Homogeneity`). Let `(P, R)` be homogeneous modulo equivalence. If one
-condition forces a statement about elements of the ground model, then every condition forces it. -/
+condition forces a statement about elements of the ground model, then every condition forces it.
+
+Departure from the paper: the paper transfers the forcing relation along the dense embedding `Γ`.
+Here `Γ` maps a generic filter that contains `q` to one that contains `p`, over a countable
+elementary submodel, and the two filters have the same generic extension. -/
 theorem IsHomog.forces_iff {P R : V} (hP : IsPoset P R) (h : IsHomog P R)
     {n : ℕ} (φ : L.BoundedFormula Empty n) (x : Fin n → V) {p : V} (hp : p ∈ P) :
     Forces P R φ p (fun i => chk (x i)) ↔ ∀ q, q ∈ P → Forces P R φ q fun i => chk (x i) := by

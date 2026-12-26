@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Homogeneous forcing and HOD, and disjoint clubs for nowhere stationary sets"
+  description: >-
+    An unfinished Lean 4 formalization of H. Jakob, E. Kaplan and A. Poveda, "HOD-supercompactness and the optimality of
+    Woodin's HOD dichotomy" (arXiv:2611.37205v1, a preprint). The main theorem of the paper is not formalized.
+
+
+    Proved, inside an arbitrary first-order model V of ZFC: two generic extensions of V by a poset that is homogeneous
+    modulo equivalence satisfy the same formulas about elements of V; if the poset is also ordinal definable, then the
+    HOD of the generic extension is included in the HOD of V; and a nowhere stationary set of regular cardinals has
+    pairwise disjoint clubs in its elements, whose union is stationary in a regular cardinal mu only if one of them is a
+    club in mu.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03E35", "03E45", "03E55", "03E05"]
+
+sources:
+  - title: "HOD-supercompactness and the optimality of Woodin's HOD dichotomy"
+    authors:
+      - "H. Jakob"
+      - "E. Kaplan"
+      - "A. Poveda"
+    id: "arXiv:2611.37205v1"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2611.37205v1"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Only the lemmas on homogeneity of Section 2 and the lemma of Section 4 on disjoint clubs. The main theorem and
+      Sections 3, 5 and 6 are not formalized.
+
+related_formalizations:
+  - id: "https://github.com/vltanh/lean4-prikry-forcing"
+    relationship: "builds-on"
+    note: "Iterations of Prikry-type forcings with nonstationary support, and ultrapowers by normal measures, by the same maintainer."
+
+status:
+  scope: >-
+    The formalization is unfinished: the main theorem of the paper is not formalized. Proved: the lemmas of Section 2 on
+    self-inverse automorphisms modulo equivalence, homogeneity and HOD, and the lemma of Section 4 on disjoint clubs for
+    nowhere stationary sets. The library also defines HOD-supercompact cardinals, the HOD hypothesis, weak extender
+    models and the generic HOD, and proves that the canonical well-order of HOD is absolute on suitable levels of the
+    cumulative hierarchy; these are not in the Challenge. Not formalized: the coherent sequence and the forcing of
+    Section 3, the coherent representations and the homogeneity of the iteration in Section 4, and Sections 5 and 6.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6"]
+      framework: "Claude Code 2.1.358, in the VS Code extension"
+      tool_setup: >-
+        The formalize-math-paper skill (https://github.com/vltanh/formalize-math-paper): a main session wrote the
+        definitions, the statements, the documents and the proofs, except the proof of the lemma on disjoint clubs, which
+        a sub-agent wrote.
+      cost:
+        wall_time: "about 2.5 hours, together with the package lean4-prikry-forcing"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Claude Code, with Claude Opus 5.6, wrote the library and its documents. No person has reviewed the statements or the
+    proofs.
+
+fidelity:
+  divergences: >-
+    Setting. Every theorem is about an arbitrary model V of first-order ZFC, which need not be well-founded. V[G] is the
+    least transitive model of ZFC that contains V and G, up to isomorphism.
+
+
+    Statements. The homogeneity lemma is stated in the paper for the forcing relation: if one condition forces a formula
+    about elements of V, then every condition does. The Challenge states it for generic extensions: any two of them
+    satisfy the same formulas about elements of V. The library proves the first form too, for every model V.
+
+
+    Proofs. For the homogeneity lemma the paper transfers the forcing relation along the dense embedding; here the
+    embedding maps a generic filter to another with the same generic extension, over a countable elementary submodel. The
+    inclusion of HOD is left to classical arguments in the paper, and is proved by induction on the rank. The induction
+    for the lemma on disjoint clubs runs over all ordinals delta, since the limit step applies the statement to ordinals
+    that need not be regular. In it, the regular elements of the chosen clubs are limit points of them, and in the limit
+    step the clubs start above the successors of the points of the dividing club.
+
+review:
+  status: "unreviewed"
+  notes: "No person has reviewed the work. The statements were compared with the TeX source by the system that wrote them."
+
+alignment:
+  namespace: "HODSupercompactnessChallenge"
+  statements:
+    - source: "the notion of a generic extension"
+      lean: "HODSupercompactnessChallenge.exists_genExt"
+      module: "HODSupercompactness.Challenge"
+      status: "proved"
+      note: "generic filters and generic extensions exist over a countable model; it ties the definition of V[G] to the usual one"
+    - source: "the notion of a generic extension"
+      lean: "HODSupercompactnessChallenge.genExt_unique"
+      module: "HODSupercompactness.Challenge"
+      status: "proved"
+      note: "the generic extension by a filter is unique up to isomorphism over the ground model"
+    - source: "Section 2, the homogeneity lemma (Lemma: Almost Homogeneity)"
+      lean: "HODSupercompactnessChallenge.almostHomogeneity"
+      module: "HODSupercompactness.Challenge"
+      status: "proved"
+      note: "stated for two generic extensions in place of the forcing relation"
+    - source: "Section 2, the lemma on HOD (lemma:HODincluded)"
+      lean: "HODSupercompactnessChallenge.hod_included"
+      module: "HODSupercompactness.Challenge"
+      status: "proved"
+    - source: "Section 4, the lemma on disjoint clubs (Lemma: C-Sequence for NWS)"
+      lean: "HODSupercompactnessChallenge.exists_clubs"
+      module: "HODSupercompactness.Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib: first-order logic and model theory, order theory and the tactics. The packages lean4-set-model
+  (https://github.com/vltanh/lean4-set-model) and lean4-prikry-forcing (https://github.com/vltanh/lean4-prikry-forcing),
+  by the same maintainer.

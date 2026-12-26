@@ -15,6 +15,11 @@ git = "https://github.com/vltanh/lean4-set-model"
 rev = "97f30e797e9c23e4ecc1b9fd7629b1ab41ae0296"
 
 [[require]]
+name = "PrikryForcing"
+git = "https://github.com/vltanh/lean4-prikry-forcing"
+rev = "2685270d6fc5005c03ca515541b06d6a73a105b4"
+
+[[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.37.0-rc1"

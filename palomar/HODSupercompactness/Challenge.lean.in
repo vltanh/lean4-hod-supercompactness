@@ -1,0 +1,66 @@
+module
+
+public import Mathlib.ModelTheory.Definability
+public import Mathlib.ModelTheory.ElementaryMaps
+public import Mathlib.ModelTheory.Satisfiability
+
+/-!
+# Homogeneous forcing and HOD, and clubs for nowhere stationary sets: statements
+
+Lemmas of H. Jakob, E. Kaplan and A. Poveda, *HOD-supercompactness and the optimality of Woodin's
+HOD dichotomy*, arXiv:2611.37205v1: the homogeneity lemmas of Section 2 and the lemma of Section 4
+on disjoint clubs. The main theorem of the paper is not among them.
+
+**Setting.** `V` is an arbitrary model of ZFC: a structure for the language `L` with one binary
+relation symbol `∈` that satisfies `IsZFC`, which lists the axioms of ZFC as statements about `V`.
+Separation and replacement range over the predicates that first-order formulas with parameters in
+`V` define (`DP`). Every notion of set theory is defined inside `V`: `x ⊆ y`, `opair x y`,
+`power x`, `omega` and so on are the inclusion, the pair, the power set and the natural numbers of
+`V`, not of Lean. The model need not be well-founded.
+
+**Conventions.**
+
+* `IsPoset P R`: `(P, R)` is a poset of `V`. `Le P R q p` says that `q` extends `p`.
+* `IsSelfInv D R Γ`: `Γ` is a self-inverse automorphism modulo equivalence of `(D, R)`, an
+  order-preserving map `D → D` with `p ≤ Γ(Γ(p)) ≤ p` for all `p ∈ D`.
+* `IsHomog P R`: the poset is homogeneous modulo equivalence. For all conditions `p` and `q` there
+  are a dense set `D`, a self-inverse automorphism `Γ` modulo equivalence of `D` and a condition
+  `p' ≤ p` in `D` such that `Γ(p')` and `q` are compatible.
+* `IsOD ∅ x`: `x` is ordinal definable. It is defined in some `V_θ` by a formula with ordinals below
+  `θ` as parameters. `HD ∅ x`: `x` is hereditarily ordinal definable, an element of HOD.
+* `IsGen P R G`: `G` is a `V`-generic filter on the poset `(P, R)`. `IsGenExt G W i`: the model `W`,
+  with the embedding `i : V → W`, is the generic extension `V[G]`, the least transitive model of ZFC
+  that contains `V` and `G`. `exists_genExt` and `genExt_unique` say that it exists, over a countable
+  model, and is unique.
+* `NowhereStat δ A`: the set `A ∩ μ` is not stationary in `μ`, for every regular cardinal `μ ≤ δ`.
+
+**Theorems.**
+
+* `almostHomogeneity`: the paper's lemma on homogeneity. The paper states it for the forcing
+  relation: if one condition forces a formula about elements of `V`, then every condition does. Here
+  it is stated for the extensions: any two of them satisfy the same formulas about elements of `V`.
+* `hod_included`: if the poset is also ordinal definable, then `HOD^{V[G]} ⊆ HOD^V`.
+* `exists_clubs`: for a nowhere stationary set `A` of regular cardinals there are pairwise disjoint
+  clubs `C_α` in the elements `α` of `A`, whose union is stationary in a regular cardinal `μ` only
+  if `C_α ∩ μ` is a club in `μ` for some `α`.
+-/
+
+@[expose] public section
+
+open FirstOrder FirstOrder.Language
+
+universe u
+
+/-! ### Definitions -/
+
+-- DEFINITIONS
+
+/-! ### Theorems -/
+
+namespace HODSupercompactnessChallenge
+
+open SetModel
+
+-- THEOREMS
+
+end HODSupercompactnessChallenge

@@ -1,0 +1,3 @@
+# Differences between the routes of the paper's proofs and those of the Lean proofs, for scripts/route_check.py.
+# label	difference	reason
+Lemma: Self-Inverse Auto mod Equiv gives Generic	+Lemma: Self-Inverse Auto mod Equiv is DEmb	The paper uses the lemma without citing it, when it says that the map is a dense embedding.

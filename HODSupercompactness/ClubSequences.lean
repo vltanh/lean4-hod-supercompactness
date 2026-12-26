@@ -9,10 +9,15 @@ public import SetModel.Forcing.SmallForcing
 
 Section 4 of the paper. A set `A` of regular cardinals below `δ` is nowhere stationary if `A ∩ μ` is
 not stationary in `μ`, for every regular cardinal `μ ≤ δ`. For such a set there are pairwise
-disjoint clubs `C_α ⊆ α`, `α ∈ A`, whose union is stationary in a regular cardinal `μ` only if one
-of them is a club in `μ`.
+disjoint clubs `C_α ⊆ α`, `α ∈ A`, whose union is stationary in a regular cardinal `μ` only if
+`C_α ∩ μ` is a club in `μ` for some `α`.
 
-The proof is an induction on the ordinal `δ` (`exists_isClubSeq`).
+The proof is the paper's induction on `δ`, run over all ordinals `δ` (`exists_isClubSeq`), since the
+limit step applies the statement to ordinals that need not be regular.
+
+Departure from the paper: the regular elements of the clubs that the two steps choose are limit
+points of these clubs, and in the limit step the clubs for the elements of `A` between two points
+`κ < κ'` of the dividing club start above `succ κ`, not at `κ`.
 
 * `exists_club_disjoint`: a limit ordinal `δ` has a club `K` that is disjoint from `A` and whose
   regular elements are limit points of `K`.
@@ -577,9 +582,9 @@ end Sequences
 
 /-- **Lemma** (`Lemma: C-Sequence for NWS`). Let `A` be a nowhere stationary set of regular
 cardinals below the regular cardinal `δ`, all of them above `γ`. There are clubs `C_α` in `α`, for
-`α ∈ A`, with no points below `γ`, for which the sets `C_α ∪ {α}` are pairwise disjoint. For a regular
-cardinal `μ ≤ δ`, either the union of the `C_α` is not stationary in `μ`, or some `C_α` is a club in
-`μ`; and if `μ ∈ C_α` then `C_α` is a club in `μ`. -/
+`α ∈ A`, with no points below `γ`, for which the sets `C_α ∪ {α}` are pairwise disjoint. For a
+regular cardinal `μ ≤ δ`, either the union of the sets `C_α ∩ μ` is not stationary in `μ`, or one
+of them is a club in `μ`; and if `μ ∈ C_α`, then `C_α ∩ μ` is a club in `μ`. -/
 theorem NowhereStat.exists_clubs {δ γ A : V} (hδ : IsReg δ) (hγ : γ ∈ δ) (hA : A ⊆ δ)
     (hreg : ∀ α, α ∈ A → IsReg α) (hns : NowhereStat δ A) (hγA : ∀ α, α ∈ A → γ ∈ α) :
     ∃ C, IsFunc C A (power δ) ∧

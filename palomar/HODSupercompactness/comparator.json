@@ -1,0 +1,18 @@
+{
+  "challenge_module": "HODSupercompactness.Challenge",
+  "solution_module": "HODSupercompactness.Solution",
+  "theorem_names": [
+    "HODSupercompactnessChallenge.exists_genExt",
+    "HODSupercompactnessChallenge.genExt_unique",
+    "HODSupercompactnessChallenge.almostHomogeneity",
+    "HODSupercompactnessChallenge.hod_included",
+    "HODSupercompactnessChallenge.exists_clubs"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
