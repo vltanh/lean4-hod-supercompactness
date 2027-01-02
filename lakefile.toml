@@ -11,13 +11,13 @@ maxSynthPendingDepth = 3
 
 [[require]]
 name = "SetModel"
-git = "https://github.com/vltanh/lean4-set-model"
-rev = "97f30e797e9c23e4ecc1b9fd7629b1ab41ae0296"
+git = "https://github.com/formal-set-theory/lean4-set-model"
+rev = "f46f814c3b65accba58410957fda9ee517261196"
 
 [[require]]
 name = "PrikryForcing"
-git = "https://github.com/vltanh/lean4-prikry-forcing"
-rev = "2685270d6fc5005c03ca515541b06d6a73a105b4"
+git = "https://github.com/formal-set-theory/lean4-prikry-forcing"
+rev = "408825dfb7e2d9d729e6eb9071ea03cbe9af5c58"
 
 [[require]]
 name = "mathlib"

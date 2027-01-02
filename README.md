@@ -1,6 +1,6 @@
 # HOD-supercompactness and homogeneous forcing, in Lean
 
-[![Lean Action CI](https://github.com/vltanh/lean4-hod-supercompactness/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/vltanh/lean4-hod-supercompactness/actions/workflows/lean_action_ci.yml)
+[![Lean Action CI](https://github.com/formal-set-theory/lean4-hod-supercompactness/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/formal-set-theory/lean4-hod-supercompactness/actions/workflows/lean_action_ci.yml)
 
 An unfinished Lean 4 formalization of H. Jakob, E. Kaplan and A. Poveda, *HOD-supercompactness and the optimality of Woodin's HOD dichotomy*, [arXiv:2611.37205v1](https://arxiv.org/abs/2611.37205v1) (27 November 2026), a preprint.
 
@@ -15,7 +15,7 @@ The library builds with no `sorry` and no axiom beyond Lean's standard [`propext
 | Section 2: self-inverse automorphisms modulo equivalence, homogeneity, `HOD^{V[G]} ⊆ HOD^V` | proved |
 | Section 2: HOD-supercompact cardinals, the HOD hypothesis, weak extender models, the generic HOD | defined |
 | Section 2: the canonical well-order of HOD | defined, with its absoluteness on levels `V_l` |
-| Section 2: iterations with nonstationary support (cited facts) | proved for inaccessible active stages, in [lean4-prikry-forcing](https://github.com/vltanh/lean4-prikry-forcing) |
+| Section 2: iterations with nonstationary support (cited facts) | proved for inaccessible active stages, in [lean4-prikry-forcing](https://github.com/formal-set-theory/lean4-prikry-forcing) |
 | Section 3: the coherent sequence and the Radin-like forcing | not formalized |
 | Section 4: disjoint clubs for nowhere stationary sets | proved |
 | Section 4: coherent representations, homogeneity of the iteration | not formalized |
@@ -58,7 +58,7 @@ Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1`, the module system. Build with `lake b
 | [`docs/HODSupercompactness/`](docs/HODSupercompactness) | the results that each proof of the paper cites |
 | [`scripts/`](scripts) | the audit, the route check, the generator of the Challenge, and the tools for this document |
 
-Set theory and forcing inside models of ZFC come from [lean4-set-model](https://github.com/vltanh/lean4-set-model), and iterations of Prikry-type forcings and ultrapowers from [lean4-prikry-forcing](https://github.com/vltanh/lean4-prikry-forcing).
+Set theory and forcing inside models of ZFC come from [lean4-set-model](https://github.com/formal-set-theory/lean4-set-model), and iterations of Prikry-type forcings and ultrapowers from [lean4-prikry-forcing](https://github.com/formal-set-theory/lean4-prikry-forcing).
 
 ## Credits
 

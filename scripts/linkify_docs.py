@@ -59,8 +59,8 @@ PRIVATE = ('notes',)
 # The libraries beyond Mathlib that the project requires and whose names the documents link to:
 # each package's name in `lake-manifest.json`, which is also the root of its modules, and the
 # address of its files on GitHub, up to the commit.
-LIBRARIES = {'SetModel': 'https://github.com/vltanh/lean4-set-model/blob/',
-             'PrikryForcing': 'https://github.com/vltanh/lean4-prikry-forcing/blob/'}
+LIBRARIES = {'SetModel': 'https://github.com/formal-set-theory/lean4-set-model/blob/',
+             'PrikryForcing': 'https://github.com/formal-set-theory/lean4-prikry-forcing/blob/'}
 # ---------------------------------------------------------------------------------------------
 
 # A configuration block without LIBRARIES links no library.

@@ -39,7 +39,7 @@ sources:
       Sections 3, 5 and 6 are not formalized.
 
 related_formalizations:
-  - id: "https://github.com/vltanh/lean4-prikry-forcing"
+  - id: "https://github.com/formal-set-theory/lean4-prikry-forcing"
     relationship: "builds-on"
     note: "Iterations of Prikry-type forcings with nonstationary support, and ultrapowers by normal measures, by the same maintainer."
 
@@ -125,5 +125,5 @@ alignment:
 
 acknowledgements: >-
   Mathlib: first-order logic and model theory, order theory and the tactics. The packages lean4-set-model
-  (https://github.com/vltanh/lean4-set-model) and lean4-prikry-forcing (https://github.com/vltanh/lean4-prikry-forcing),
+  (https://github.com/formal-set-theory/lean4-set-model) and lean4-prikry-forcing (https://github.com/formal-set-theory/lean4-prikry-forcing),
   by the same maintainer.
